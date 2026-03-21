@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global, modern research-dashboard look */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(34, 197, 94, 0.08), transparent 55%),
+    radial-gradient(900px 500px at 85% 10%, rgba(59, 130, 246, 0.09), transparent 50%),
+    #0b1220;
+  color: rgba(229, 231, 235, 1);
+}
+
+.card {
+  background: rgba(17, 24, 39, 0.55);
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.viz-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .viz-shell {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+

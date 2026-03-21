@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:15
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: racefi
+      POSTGRES_PASSWORD: racefi
+      POSTGRES_DB: racefi
+    volumes:
+      - racefi_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://racefi:racefi@postgres:5432/racefi
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - ../firppc:/app/firppc:rw
+      - ../data_pipeline:/app/data_pipeline:rw
+    depends_on:
+      - postgres
+      - redis
+
+  celery_worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    command: celery -A backend.jobs.worker worker -l INFO
+    environment:
+      DATABASE_URL: postgresql://racefi:racefi@postgres:5432/racefi
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - ../firppc:/app/firppc:rw
+      - ../data_pipeline:/app/data_pipeline:rw
+    depends_on:
+      - postgres
+      - redis
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  racefi_postgres_data:
+

@@ -205,3 +205,13 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Research datasets (never commit raw or processed data)
+*.csv
+data/raw/
+data/processed/
+
+# Local environment (do not commit secrets)
+.env
+
+venv    

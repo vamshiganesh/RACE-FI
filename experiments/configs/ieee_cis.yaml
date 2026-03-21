@@ -1,0 +1,13 @@
+dataset: ieee_cis
+k: 7
+n_runs: 30
+algorithms:
+  - kmeans
+  - kmeanspp
+  - dbscan
+  - hdbscan
+  - uniform_kmeans
+  - firppc
+  - firppc_balltree
+  - firppc_autodrw
+
